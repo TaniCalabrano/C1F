@@ -325,6 +325,146 @@
   .katex { font-size: 1em; }
   .katex-display { margin: 6px 0; }
 
+  /* ── REFUERZO ── */
+  .refuerzo-section {
+    margin-top: 0;
+    padding-top: 0;
+  }
+
+  .refuerzo-title {
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.3rem;
+  }
+
+  .refuerzo-subtitle {
+    font-size: 14px;
+    font-family: var(--font-mono);
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+    margin-bottom: 2rem;
+  }
+
+  .ref-card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    box-shadow: var(--shadow);
+    margin-bottom: 1.4rem;
+    overflow: hidden;
+  }
+
+  .ref-card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 16px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border-light);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .ref-card-header:hover { background: var(--border-light); }
+
+  .ref-card-icon {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--accent);
+    background: var(--accent-light);
+    padding: 2px 8px;
+    border-radius: 3px;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  .ref-card-title {
+    font-size: 15px;
+    font-weight: 500;
+    flex: 1;
+  }
+
+  .ref-chevron {
+    font-size: 12px;
+    color: var(--text-faint);
+    transition: transform 0.2s;
+    font-family: var(--font-mono);
+  }
+
+  .ref-card.open .ref-chevron { transform: rotate(180deg); }
+
+  .ref-card-body {
+    display: none;
+    padding: 16px 20px 20px;
+  }
+
+  .ref-card.open .ref-card-body { display: block; }
+
+  .ref-def {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+
+  .ref-math { margin: 10px 0; overflow-x: auto; }
+  .ref-math-inline { display: inline; }
+
+  .ref-reading {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-left: 3px solid var(--warn);
+    background: var(--warn-light);
+    border-radius: 0 4px 4px 0;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text);
+  }
+
+  .ref-reading strong { color: var(--warn); }
+
+  .ref-note {
+    margin-top: 10px;
+    font-size: 14px;
+    color: var(--text-muted);
+    font-style: italic;
+    line-height: 1.6;
+  }
+
+  .ref-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin-top: 10px;
+  }
+
+  .ref-table th {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    text-align: left;
+    padding: 6px 10px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+    font-weight: 400;
+  }
+
+  .ref-table td {
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--border-light);
+    vertical-align: middle;
+    line-height: 1.5;
+  }
+
+  .ref-table tr:last-child td { border-bottom: none; }
+  .ref-table tr:hover td { background: var(--bg); }
+
+  .ref-table .col-fn { width: 38%; }
+  .ref-table .col-der { width: 35%; }
+  .ref-table .col-note { width: 27%; color: var(--text-muted); font-size: 13px; font-style: italic; }
+
   /* ── FOOTER ── */
   .doc-footer {
     margin-top: 3rem;
@@ -356,6 +496,7 @@
     <button class="tab" onclick="showProblem(1,this)">Problema 02 (30 pts)</button>
     <button class="tab" onclick="showProblem(2,this)">Problema 03 (20 pts)</button>
     <button class="tab" onclick="showProblem(3,this)">Problema 04 (30 pts)</button>
+    <button class="tab" onclick="showProblem(4,this)">Propiedades de derivación</button>
   </div>
 
   <!-- ═══════════════ PROBLEMA 01 ═══════════════ -->
@@ -725,6 +866,213 @@
     </div>
   </div>
 
+  <!-- ═══════════════ PANEL REFUERZO ═══════════════ -->
+  <div class="problem-panel" id="panel-4">
+    <div class="refuerzo-section">
+    <div class="refuerzo-title">Refuerzo de Propiedades de Derivación</div>
+    <div class="refuerzo-subtitle">Haz clic en cada tarjeta para expandir · Fundamentos para el control</div>
+
+    <!-- 1. Definición de derivada -->
+    <div class="ref-card open" id="rc1">
+      <div class="ref-card-header" onclick="toggleCard('rc1')">
+        <span class="ref-card-icon">DEF</span>
+        <span class="ref-card-title">Definición de derivada e interpretación geométrica</span>
+        <span class="ref-chevron">▼</span>
+      </div>
+      <div class="ref-card-body">
+        <div class="ref-def">
+          La <strong>derivada</strong> de una función f en el punto x es el límite del cociente de incrementos cuando el incremento en x tiende a cero:
+        </div>
+        <div class="ref-math" id="rdef1"></div>
+        <div class="ref-def" style="margin-top:12px">
+          <strong>Interpretación geométrica:</strong> f'(x) es la <em>pendiente de la recta tangente</em> a la gráfica de f en el punto (x, f(x)). Es decir, si la recta tangente en ese punto es <span id="rdef2" class="ref-math-inline"></span>, entonces su pendiente <em>m</em> es exactamente f'(x):
+        </div>
+        <div class="ref-math" id="rdef3"></div>
+        <div class="ref-reading">
+          <strong>Lectura:</strong> "La derivada de f en x es el límite, cuando h tiende a cero, del cociente entre el incremento de la función y el incremento de la variable." Si este límite existe, la función es <em>derivable</em> en x.
+        </div>
+        <div class="ref-note">
+          La recta normal en ese mismo punto tiene pendiente −1/f'(x), es decir, es perpendicular a la tangente.
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Derivadas inmediatas -->
+    <div class="ref-card" id="rc2">
+      <div class="ref-card-header" onclick="toggleCard('rc2')">
+        <span class="ref-card-icon">TBL</span>
+        <span class="ref-card-title">Derivadas inmediatas (tabla de referencia)</span>
+        <span class="ref-chevron">▼</span>
+      </div>
+      <div class="ref-card-body">
+        <div class="ref-def">Las siguientes derivadas se obtienen directamente de la definición y se memorizan como base de todo cálculo diferencial:</div>
+        <table class="ref-table">
+          <thead>
+            <tr>
+              <th class="col-fn">Función f(x)</th>
+              <th class="col-der">Derivada f'(x)</th>
+              <th class="col-note">Condición / nota</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span id="di1f"></span></td>
+              <td><span id="di1d"></span></td>
+              <td>k constante</td>
+            </tr>
+            <tr>
+              <td><span id="di2f"></span></td>
+              <td><span id="di2d"></span></td>
+              <td>n ∈ ℝ, regla de la potencia</td>
+            </tr>
+            <tr>
+              <td><span id="di3f"></span></td>
+              <td><span id="di3d"></span></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><span id="di4f"></span></td>
+              <td><span id="di4d"></span></td>
+              <td>a > 0, a ≠ 1</td>
+            </tr>
+            <tr>
+              <td><span id="di5f"></span></td>
+              <td><span id="di5d"></span></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><span id="di6f"></span></td>
+              <td><span id="di6d"></span></td>
+              <td>x > 0</td>
+            </tr>
+            <tr>
+              <td><span id="di7f"></span></td>
+              <td><span id="di7d"></span></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><span id="di8f"></span></td>
+              <td><span id="di8d"></span></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><span id="di9f"></span></td>
+              <td><span id="di9d"></span></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><span id="di10f"></span></td>
+              <td><span id="di10d"></span></td>
+              <td>|x| &lt; 1</td>
+            </tr>
+            <tr>
+              <td><span id="di11f"></span></td>
+              <td><span id="di11d"></span></td>
+              <td>|x| &lt; 1</td>
+            </tr>
+            <tr>
+              <td><span id="di12f"></span></td>
+              <td><span id="di12d"></span></td>
+              <td></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 3. Linealidad -->
+    <div class="ref-card" id="rc3">
+      <div class="ref-card-header" onclick="toggleCard('rc3')">
+        <span class="ref-card-icon">R1</span>
+        <span class="ref-card-title">Linealidad de la derivada</span>
+        <span class="ref-chevron">▼</span>
+      </div>
+      <div class="ref-card-body">
+        <div class="ref-def">La derivada es un operador <strong>lineal</strong>: respeta sumas y multiplicación por constantes.</div>
+        <div class="ref-math" id="rlin1"></div>
+        <div class="ref-math" id="rlin2"></div>
+        <div class="ref-reading">
+          <strong>Lectura · suma:</strong> "La derivada de una suma es la suma de las derivadas."<br>
+          <strong>Lectura · constante:</strong> "Una constante multiplicando sale fuera de la derivada."
+        </div>
+        <div class="ref-note">
+          Estas dos reglas juntas permiten derivar cualquier polinomio término a término, que es el caso más frecuente en un primer curso.
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Producto -->
+    <div class="ref-card" id="rc4">
+      <div class="ref-card-header" onclick="toggleCard('rc4')">
+        <span class="ref-card-icon">R2</span>
+        <span class="ref-card-title">Regla del producto</span>
+        <span class="ref-chevron">▼</span>
+      </div>
+      <div class="ref-card-body">
+        <div class="ref-def">Si f y g son derivables en x, entonces su producto también lo es y:</div>
+        <div class="ref-math" id="rprod1"></div>
+        <div class="ref-reading">
+          <strong>Lectura óptima:</strong> "<em>La derivada de la primera por la segunda sin derivar, más la primera sin derivar por la derivada de la segunda.</em>"<br><br>
+          Es decir: cada factor toma turno de ser derivado mientras el otro permanece intacto. Esta lectura en voz alta evita olvidar alguno de los dos términos.
+        </div>
+        <div class="ref-math" id="rprod2"></div>
+        <div class="ref-note">
+          Ejemplo: si h(x) = x² · eˣ, entonces h'(x) = 2x · eˣ + x² · eˣ = eˣ(2x + x²).
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Cociente -->
+    <div class="ref-card" id="rc5">
+      <div class="ref-card-header" onclick="toggleCard('rc5')">
+        <span class="ref-card-icon">R3</span>
+        <span class="ref-card-title">Regla del cociente</span>
+        <span class="ref-chevron">▼</span>
+      </div>
+      <div class="ref-card-body">
+        <div class="ref-def">Si f y g son derivables en x y g(x) ≠ 0, entonces:</div>
+        <div class="ref-math" id="rcoc1"></div>
+        <div class="ref-reading">
+          <strong>Lectura óptima:</strong> "<em>La derivada del numerador por el denominador sin derivar, menos el numerador sin derivar por la derivada del denominador, todo dividido por el denominador al cuadrado.</em>"<br><br>
+          El orden importa: primero va el numerador derivado, no el denominador. El signo del segundo término es siempre <strong>menos</strong>.
+        </div>
+        <div class="ref-math" id="rcoc2"></div>
+        <div class="ref-note">
+          Ejemplo del control: f(x) = eˣ/(x²−1) → f'(x) = [eˣ(x²−1) − eˣ·2x] / (x²−1)².
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. Cadena -->
+    <div class="ref-card" id="rc6">
+      <div class="ref-card-header" onclick="toggleCard('rc6')">
+        <span class="ref-card-icon">R4</span>
+        <span class="ref-card-title">Regla de la cadena</span>
+        <span class="ref-chevron">▼</span>
+      </div>
+      <div class="ref-card-body">
+        <div class="ref-def">Si h(x) = f(g(x)) es una composición de funciones derivables, entonces:</div>
+        <div class="ref-math" id="rcad1"></div>
+        <div class="ref-reading">
+          <strong>Lectura óptima:</strong> "<em>La derivada de la función exterior evaluada en la función interior, multiplicada por la derivada de la función interior.</em>"<br><br>
+          O más corto: "<em>Derivada de afuera evaluada adentro, por derivada de adentro.</em>"
+        </div>
+        <div class="ref-math" id="rcad2"></div>
+        <div class="ref-reading" style="margin-top:10px">
+          <strong>Versión Leibniz</strong> (muy útil para ver la cadena visualmente):<br>
+          <span id="rcad3" style="display:inline-block;margin-top:6px"></span><br><br>
+          Se lee: "la derivada de y respecto de x es la derivada de y respecto de u, por la derivada de u respecto de x." Las "du" se cancelan formalmente como fracciones.
+        </div>
+        <div class="ref-note">
+          Ejemplo del control: h(x) = sin(4ˣ) → h'(x) = cos(4ˣ) · (4ˣ ln 4). Exterior: sin(·), interior: 4ˣ.
+        </div>
+      </div>
+    </div>
+
+  </div>
+  </div>
+  <!-- FIN PANEL REFUERZO -->
+
   <div class="doc-footer">
     Complemento Matemático · Control N°1: Derivadas · Resolución interactiva
   </div>
@@ -890,10 +1238,52 @@ function showProblem(idx, el) {
     p.classList.toggle('active', i === idx));
   document.querySelectorAll('.tab').forEach((t, i) =>
     t.classList.toggle('active', i === idx));
-  [1, 2, 3, 4].forEach(p => { if (S[p].playing) stopPlay(p); });
+  [1, 2, 3, 4].forEach(p => { if (S[p] && S[p].playing) stopPlay(p); });
 }
 
-window.addEventListener('load', initMath);
+function toggleCard(id) {
+  document.getElementById(id).classList.toggle('open');
+}
+
+function initRefuerzo() {
+  /* Definición */
+  r('rdef1', "f'(x) = \\lim_{h \\to 0} \\frac{f(x+h)-f(x)}{h}", true);
+  r('rdef2', 'y = mx + b');
+  r('rdef3', "m = f'(x_0) = \\lim_{h \\to 0} \\frac{f(x_0+h)-f(x_0)}{h}", true);
+
+  /* Tabla inmediatas */
+  r('di1f',  'k');                            r('di1d',  '0');
+  r('di2f',  'x^n');                          r('di2d',  'n\\,x^{n-1}');
+  r('di3f',  'e^x');                          r('di3d',  'e^x');
+  r('di4f',  'a^x');                          r('di4d',  'a^x \\ln a');
+  r('di5f',  '\\ln x');                       r('di5d',  '\\dfrac{1}{x}');
+  r('di6f',  '\\log_a x');                    r('di6d',  '\\dfrac{1}{x \\ln a}');
+  r('di7f',  '\\sin x');                      r('di7d',  '\\cos x');
+  r('di8f',  '\\cos x');                      r('di8d',  '-\\sin x');
+  r('di9f',  '\\tan x');                      r('di9d',  '\\sec^2 x');
+  r('di10f', '\\arcsin x');                   r('di10d', '\\dfrac{1}{\\sqrt{1-x^2}}');
+  r('di11f', '\\arccos x');                   r('di11d', '-\\dfrac{1}{\\sqrt{1-x^2}}');
+  r('di12f', '\\arctan x');                   r('di12d', '\\dfrac{1}{1+x^2}');
+
+  /* Linealidad */
+  r('rlin1', "\\bigl[f(x)+g(x)\\bigr]' = f'(x)+g'(x)", true);
+  r('rlin2', "\\bigl[k\\cdot f(x)\\bigr]' = k\\cdot f'(x),\\qquad k\\in\\mathbb{R}", true);
+
+  /* Producto */
+  r('rprod1', "\\bigl[f(x)\\cdot g(x)\\bigr]' = f'(x)\\cdot g(x) + f(x)\\cdot g'(x)", true);
+  r('rprod2', "\\underbrace{f'(x)}_{\\text{1ra derivada}}\\cdot\\underbrace{g(x)}_{\\text{2da sin derivar}}\\;+\\;\\underbrace{f(x)}_{\\text{1ra sin derivar}}\\cdot\\underbrace{g'(x)}_{\\text{2da derivada}}", true);
+
+  /* Cociente */
+  r('rcoc1', "\\left[\\frac{f(x)}{g(x)}\\right]' = \\frac{f'(x)\\cdot g(x) - f(x)\\cdot g'(x)}{\\bigl[g(x)\\bigr]^2}", true);
+  r('rcoc2', "\\frac{\\overbrace{f'(x)}^{\\text{num. derivado}}\\cdot g(x)\\;-\\;f(x)\\cdot\\overbrace{g'(x)}^{\\text{den. derivado}}}{\\underbrace{[g(x)]^2}_{\\text{den. al cuadrado}}}", true);
+
+  /* Cadena */
+  r('rcad1', "\\bigl[f(g(x))\\bigr]' = f'(g(x))\\cdot g'(x)", true);
+  r('rcad2', "\\underbrace{f'(\\overbrace{g(x)}^{\\text{interior}})}_{\\text{exterior derivada, evaluada adentro}}\\cdot\\underbrace{g'(x)}_{\\text{interior derivada}}", true);
+  r('rcad3', "\\frac{dy}{dx} = \\frac{dy}{du}\\cdot\\frac{du}{dx}");
+}
+
+window.addEventListener('load', () => { initMath(); initRefuerzo(); });
 </script>
 </body>
 </html>
